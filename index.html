@@ -70,7 +70,7 @@ function profile(g){$('#app').innerHTML=`<div class="two"><div>${pic(g)}</div><d
 let armed;if(g.own)$('#del').onclick=x=>{if(!armed){armed=1;x.target.textContent='Точно удалить?';return}st.own=st.own.filter(o=>o.id!=g.id);delete st.chats[g.id];save();location.hash='home'}}
 function reply(g,t,n){t=t.toLowerCase();if(/привет|здравств|добр/.test(t))return g.hello;if(/как (ты|дела)/.test(t))return g.how;if(/устал|груст|плохо|тяжел|тяжёл/.test(t))return g.care;if(/любишь|увлека|хобби|интерес/.test(t))return'Мне близко вот что: '+g.likes+'. А тебе?';return n%2?g.a:g.b}
 // Вставьте адрес Worker, например https://mirel-api.name.workers.dev/chat
-const API_URL='';
+const API_URL = "https://ai-girlfriend-api.banandiindo.workers.dev/chat";
 const busy={},err={};
 async function answer(g,log,t){err[g.id]='';let text,fail;
 try{if(!API_URL){await new Promise(r=>setTimeout(r,1100));text=reply(g,t,log.length>>1)}else{
